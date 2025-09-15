@@ -1,0 +1,45 @@
+    <h1>Welcome to Guessing Game </h1>
+    <input id="in">
+    <button onclick="check()">Guess</button>
+    <p id="result">You are Wrong/Right</p>
+    <p id="score">Score</p>
+    <script>
+        //selecting input box
+        var input=document.getElementById("in")
+        var result=document.getElementById("result")
+        var scored=document.getElementById("score")
+        var score=10
+
+        //generating a random number between 1 to 10
+        var rnd=Math.random()
+        console.log(rnd)
+        
+
+        //changing the random number to 1 to 10
+        var rnd1=Math.floor(rnd*10)+1
+        console.log(rnd1)
+
+        //function to check the guess number and random number 
+        function check(){
+            var a=Number(input.value)
+
+            if(rnd1==a){
+                console.log("You are right")
+                result.textContent="You are Right"
+                alert("You Won The Game")
+                
+            }
+            else{
+                console.log("You are wrong")
+                result.textContent="You are Wrong" 
+                score=score-1
+                scored.textContent="score:"+score
+                if(score<0){
+                    alert("You Lost The Game")
+                }
+
+                
+        }
+    }
+    
+</script>
